@@ -1,0 +1,16 @@
+name: build-radio-mtk
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S mtkradio -B build -A x64
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure -E mtk_patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radio-mtk
+          path: build/Release/nekodrop-radio-mtk.exe
